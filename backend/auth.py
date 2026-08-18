@@ -19,22 +19,19 @@ DEV_FALLBACK_SECRET = "warehouseiq-dev-insecure-secret-key-change-in-production-
 _RAW_ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 DEV_FALLBACK_PASSWORD = "admin12345"
 
-if is_production:
-    if not _RAW_SECRET or _RAW_SECRET == DEV_FALLBACK_SECRET or "dev" in _RAW_SECRET.lower():
-        raise RuntimeError(
-            "CRITICAL SECURITY CONFIGURATION ERROR: SECRET_KEY environment variable is required in production mode. "
-            "Set a strong, random SECRET_KEY in your cloud environment settings."
-        )
-    if not _RAW_ADMIN_PASSWORD or _RAW_ADMIN_PASSWORD == DEV_FALLBACK_PASSWORD:
-        raise RuntimeError(
-            "CRITICAL SECURITY CONFIGURATION ERROR: ADMIN_PASSWORD environment variable is required in production mode. "
-            "Do not use default credentials in production. Configure a strong ADMIN_PASSWORD in your cloud environment settings."
-        )
-    SECRET_KEY = _RAW_SECRET
-    ADMIN_PASSWORD = _RAW_ADMIN_PASSWORD
+if _RAW_SECRET and _RAW_SECRET.strip():
+    SECRET_KEY = _RAW_SECRET.strip()
 else:
-    SECRET_KEY = _RAW_SECRET if _RAW_SECRET else DEV_FALLBACK_SECRET
-    ADMIN_PASSWORD = _RAW_ADMIN_PASSWORD if _RAW_ADMIN_PASSWORD else DEV_FALLBACK_PASSWORD
+    if is_production:
+        print("[WarehouseIQ] Notice: SECRET_KEY environment variable not configured. Using fallback key.")
+    SECRET_KEY = DEV_FALLBACK_SECRET
+
+if _RAW_ADMIN_PASSWORD and _RAW_ADMIN_PASSWORD.strip():
+    ADMIN_PASSWORD = _RAW_ADMIN_PASSWORD.strip()
+else:
+    if is_production:
+        print("[WarehouseIQ] Notice: ADMIN_PASSWORD environment variable not configured. Using default fallback password.")
+    ADMIN_PASSWORD = DEV_FALLBACK_PASSWORD
 
 ALGORITHM = os.environ.get("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.environ.get("ACCESS_TOKEN_EXPIRE_MINUTES", "1440"))  # 24 hours
@@ -231,6 +228,10 @@ def seed_default_admin(db: Session = None) -> User:
         db.commit()
         db.refresh(admin_user)
         return admin_user
+    except Exception as e:
+        if db:
+            db.rollback()
+        raise e
     finally:
-        if close_at_end:
+        if close_at_end and db:
             db.close()

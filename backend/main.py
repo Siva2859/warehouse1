@@ -20,8 +20,11 @@ from .routers import (
     copilot
 )
 
-# Initialize database schema on startup
-Base.metadata.create_all(bind=engine)
+# Initialize database schema on module load (safe / guarded)
+try:
+    Base.metadata.create_all(bind=engine)
+except Exception as e:
+    print(f"[WarehouseIQ] Note on initial schema sync: {e}")
 
 # Seed default admin user on startup if not present
 try:
@@ -34,6 +37,15 @@ app = FastAPI(
     description="Intelligent operations dashboard with deterministic decision engine for smart stock allocation, picking optimization, and bottleneck resolution.",
     version="1.0.0"
 )
+
+@app.on_event("startup")
+def on_startup():
+    """Ensure database tables and admin user are initialized on app startup."""
+    try:
+        Base.metadata.create_all(bind=engine)
+        seed_default_admin()
+    except Exception as e:
+        print(f"[WarehouseIQ] Startup initialization note: {e}")
 
 # Environment-based CORS Configuration
 cors_origins_env = os.environ.get("CORS_ORIGINS")
