@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operational Analytics & Insights — WarehouseIQ</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-badge">IQ</div>
+        <div class="brand-text">
+          <h1>WarehouseIQ <span class="badge-pro">PRO</span></h1>
+          <p>From data to smarter decisions.</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          Dashboard
+        </a>
+        <a href="orders.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          Orders
+        </a>
+        <a href="inventory.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Inventory
+        </a>
+
+        <div class="nav-section-title">Fulfillment & Operations</div>
+        <a href="operations.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Operations Board
+        </a>
+        <a href="exceptions.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          Exceptions
+        </a>
+        <a href="analytics.html" class="nav-item active">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status-pill">
+          <span class="pulse-dot"></span>
+          <span>Decision Engine <strong>Active</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="page-header-title">
+          <h2>Operational Performance & Predictive Analytics</h2>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="badge-demo-env">DEMO ENVIRONMENT</span>
+          <button id="btn-reset-demo" class="btn btn-secondary btn-sm" title="Reset warehouse state">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Reset Demo
+          </button>
+        </div>
+      </header>
+
+      <!-- Content View -->
+      <main class="content-view">
+
+        <!-- Top Metrics Cards -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-title">SLA Compliance</span>
+            <div class="kpi-value" style="color:#34d399;" id="metric-sla">-</div>
+            <div class="kpi-subtext">On-time dispatch target</div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-title">Avg Fulfillment Cycle</span>
+            <div class="kpi-value" id="metric-cycle">-</div>
+            <div class="kpi-subtext">From Created to Dispatch</div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-title">Fulfillment Rate</span>
+            <div class="kpi-value" style="color:#60a5fa;" id="metric-rate">-%</div>
+            <div class="kpi-subtext">Completed / Total Orders</div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-title">Exception Resolution</span>
+            <div class="kpi-value" style="color:#fbbf24;" id="metric-exceptions">-</div>
+            <div class="kpi-subtext">Resolved / Total Issues</div>
+          </div>
+        </section>
+
+        <!-- Charts Grid -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          
+          <!-- Stage Backlog Volume Chart -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Workflow Stage Volume & Bottleneck</h3>
+            </div>
+            <div style="height:260px;position:relative;">
+              <canvas id="stageVolumeChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Priority Distribution Chart -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Orders by Priority Tier</h3>
+            </div>
+            <div style="height:260px;position:relative;">
+              <canvas id="priorityChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Inventory by Category Chart -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Stock Units by Product Category</h3>
+            </div>
+            <div style="height:260px;position:relative;">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Exception Status Chart -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Inventory Health & Stock Ratio</h3>
+            </div>
+            <div style="height:260px;position:relative;">
+              <canvas id="invHealthChart"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

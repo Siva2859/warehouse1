@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warehouse Operations Command Center — WarehouseIQ</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Chart.js for visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-badge">IQ</div>
+        <div class="brand-text">
+          <h1>WarehouseIQ <span class="badge-pro">PRO</span></h1>
+          <p>Explainable Decision Intelligence</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item active">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          Command Center
+        </a>
+        <a href="orders.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          Orders & Allocation
+          <span class="nav-badge" id="sidebar-orders-badge">-</span>
+        </a>
+        <a href="inventory.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Inventory & Zones
+          <span class="nav-badge warning" id="sidebar-stock-badge">-</span>
+        </a>
+
+        <div class="nav-section-title">Fulfillment & Operations</div>
+        <a href="operations.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Operations Board
+        </a>
+        <a href="exceptions.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          Exceptions
+          <span class="nav-badge danger" id="sidebar-exceptions-badge">-</span>
+        </a>
+        <a href="analytics.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status-pill">
+          <span class="pulse-dot"></span>
+          <span>Decision Engine <strong>Active</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="command-header-wrap">
+          <h2>WAREHOUSEIQ — Smart Warehouse Operations & Fulfillment</h2>
+          <p>"From warehouse data to smarter decisions."</p>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="badge-demo-env" style="display:none;">DEMO ENVIRONMENT</span>
+          <div class="command-status-pills">
+            <span class="status-chip"><strong id="summary-orders-count">0</strong> Orders</span>
+            <span class="status-chip"><strong id="summary-skus-count">0</strong> SKUs</span>
+            <span class="status-chip"><strong id="summary-exceptions-count">0</strong> Active Exceptions</span>
+            <span class="status-chip" style="border-color:rgba(16,185,129,0.3);color:#34d399;">● Engine: <strong>ACTIVE</strong></span>
+          </div>
+
+          <div class="live-time-badge">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="live-clock">--:--:-- UTC</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard View Content -->
+      <main class="content-view">
+
+        <!-- SIMULATION / DEMO MODE TOOLBAR -->
+        <section class="simulation-bar">
+          <div class="simulation-tag">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            Demo / Simulation Mode
+          </div>
+
+          <div class="simulation-buttons">
+            <button class="btn-sim surge" onclick="triggerSimulation('surge')" title="Generate sudden wave of urgent orders">
+              <span>⚡</span> Simulate Order Surge
+            </button>
+            <button class="btn-sim stockout" onclick="triggerSimulation('stockout')" title="Force critical SKU to zero stock">
+              <span>⚠</span> Simulate Stockout
+            </button>
+            <button class="btn-sim delay" onclick="triggerSimulation('packing-delay')" title="Move orders into packing to create bottleneck">
+              <span>⏱</span> Simulate Packing Delay
+            </button>
+            <button id="btn-reset-demo" class="btn-sim reset" title="Clear all demo data and return to clean empty workspace">
+              <span>🔄</span> Reset Workspace
+            </button>
+          </div>
+        </section>
+
+        <!-- KPI Grid -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Total Orders</span>
+              <div class="kpi-icon primary">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpi-total-orders">-</div>
+            <div class="kpi-subtext" id="kpi-pending-orders">- pending fulfillment</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Orders At Risk</span>
+              <div class="kpi-icon urgent">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" style="color:#f472b6;" id="kpi-at-risk">-</div>
+            <div class="kpi-subtext">Requires stock allocation</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Inventory Alerts</span>
+              <div class="kpi-icon warning">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" style="color:#fbbf24;" id="kpi-low-stock">-</div>
+            <div class="kpi-subtext" id="kpi-out-of-stock">- out of stock</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Fulfillment Rate</span>
+              <div class="kpi-icon success">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" style="color:#34d399;" id="kpi-fulfillment-rate">-%</div>
+            <div class="kpi-subtext" id="kpi-ready-dispatch">- ready for carrier</div>
+          </div>
+        </section>
+
+        <!-- WAREHOUSE HEALTH SCORE & BOTTLENECK ROW -->
+        <section style="display:grid;grid-template-columns:1.5fr 1fr;gap:20px;">
+          
+          <!-- Warehouse Health Card -->
+          <div class="health-score-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:12px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:30px;height:30px;border-radius:50%;background:rgba(16,185,129,0.2);display:flex;align-items:center;justify-content:center;color:#34d399;font-weight:800;">
+                  ♥
+                </div>
+                <div>
+                  <h3 style="font-size:15px;font-weight:800;color:#ffffff;">Warehouse Health Score</h3>
+                  <p style="font-size:11.5px;color:#94a3b8;">Dynamic operational readiness index (updated in real time)</p>
+                </div>
+              </div>
+              <span id="health-status-badge" class="badge badge-healthy">HEALTHY</span>
+            </div>
+
+            <div class="health-gauge-wrap">
+              <div class="health-radial-box">
+                <div class="health-score-num" id="health-score-num">--</div>
+                <div class="health-score-max">/ 100</div>
+              </div>
+
+              <div class="health-breakdown-list" id="health-breakdown-container">
+                <!-- Dynamically populated 5 sub-factors -->
+              </div>
+            </div>
+
+            <div style="background:rgba(15,23,42,0.6);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;">
+              <span style="font-size:16px;">💡</span>
+              <div style="font-size:12px;color:#cbd5e1;">
+                <strong>Recommendation:</strong> <span id="health-rec-text">Analyzing operations...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottleneck & Operations Stage Summary -->
+          <div class="panel-card" style="justify-content:space-between;">
+            <div class="panel-header">
+              <h3>
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                Fulfillment Backlog Monitor
+              </h3>
+              <a href="operations.html" style="font-size:12px;color:#60a5fa;font-weight:600;">Operations Board ➔</a>
+            </div>
+
+            <div class="pipeline-track" id="pipeline-track-container">
+              <!-- Dynamically populated stages -->
+            </div>
+
+            <div id="bottleneck-summary-box" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:10px 14px;font-size:12px;color:#f87171;">
+              <strong>Bottleneck Stage:</strong> <span id="bottleneck-summary-title">Loading...</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- SMART ACTION CENTER (VISUAL HERO CENTERPIECE) -->
+        <section class="smart-action-center">
+          <div class="smart-action-header">
+            <div class="smart-action-title">
+              <div class="smart-badge-icon">
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div>
+                <h3>SMART ACTION CENTER</h3>
+                <p>Situation ➔ Analysis ➔ Decision ➔ Action ➔ Impact</p>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="loadDashboard()">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              Refresh Recommendations
+            </button>
+          </div>
+
+          <!-- Dynamic Actions Grid with 5-step flow -->
+          <div class="smart-actions-feed" id="smart-actions-container">
+            <div style="color:var(--text-muted);font-size:13px;padding:20px;">Analyzing warehouse conditions and decision engine recommendations...</div>
+          </div>
+        </section>
+
+        <!-- 2D INTERACTIVE WAREHOUSE ZONE MAP -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3>
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                2D Warehouse Zone & Bin Map
+              </h3>
+              <p style="font-size:12px;color:var(--text-secondary);">Click any bin to view inventory levels, SKU details, and safety buffer</p>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;font-size:11.5px;">
+              <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#10b981;"></span> Healthy</span>
+              <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#f59e0b;"></span> Low Stock</span>
+              <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#ef4444;"></span> Out of Stock</span>
+            </div>
+          </div>
+
+          <div class="warehouse-map-grid" id="warehouse-zone-map-container">
+            <!-- Dynamically populated 5 storage zones with bins -->
+          </div>
+        </section>
+
+        <!-- EXPLAINABLE WAREHOUSE COPILOT & RECENT ACTIVITY -->
+        <div class="dashboard-grid">
+          
+          <!-- Explainable Warehouse Copilot -->
+          <div class="copilot-panel">
+            <div class="copilot-header">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:32px;height:32px;border-radius:var(--radius-md);background:linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:16px;">
+                  🤖
+                </div>
+                <div>
+                  <h3 style="font-size:15px;font-weight:700;color:#ffffff;">Explainable Warehouse Copilot</h3>
+                  <p style="font-size:11.5px;color:var(--text-muted);">Deterministic decision explanations grounded in real database state</p>
+                </div>
+              </div>
+              <span class="badge badge-normal">EXPLAINABLE</span>
+            </div>
+
+            <!-- Pre-set Prompt Chips -->
+            <div class="copilot-chips">
+              <button class="copilot-chip" onclick="askCopilot('Why is order 1042 at risk?')">Why is Order 1042 at risk?</button>
+              <button class="copilot-chip" onclick="askCopilot('What is the current bottleneck?')">What is the bottleneck?</button>
+              <button class="copilot-chip" onclick="askCopilot('What should I do next?')">What should I do next?</button>
+              <button class="copilot-chip" onclick="askCopilot('Which SKUs need reordering?')">Which SKUs need reordering?</button>
+              <button class="copilot-chip" onclick="askCopilot('Explain warehouse health score')">Explain health score</button>
+            </div>
+
+            <!-- Copilot Chat Box -->
+            <div class="copilot-chat-box" id="copilot-response-box">
+              <p style="color:var(--text-secondary);">
+                👋 Ask me any operational question about order risks, bottlenecks, inventory reorders, or decision scores. Click a chip above or type below.
+              </p>
+            </div>
+
+            <form class="copilot-input-wrap" onsubmit="handleCopilotSubmit(event)">
+              <input type="text" id="copilot-input" placeholder="Ask Copilot e.g., 'Why is ORD-1042 at risk?'" required>
+              <button type="submit" class="btn btn-primary btn-sm">Ask Copilot ➔</button>
+            </form>
+          </div>
+
+          <!-- Right Column: Recent Activity Feed -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Activity Timeline & Audit Trail
+              </h3>
+            </div>
+
+            <div class="activity-feed" id="recent-activity-container">
+              <div style="color:var(--text-muted);font-size:13px;padding:12px;">Loading recent activities...</div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Bin Details Modal -->
+  <div class="modal-overlay" id="bin-detail-modal">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 id="bin-modal-title">Bin Location Details</h3>
+        <button class="modal-close-btn" onclick="closeBinModal()">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="bin-modal-body">
+        <!-- Dynamically populated -->
+      </div>
+      <div class="modal-footer" id="bin-modal-footer">
+        <button class="btn btn-secondary btn-sm" onclick="closeBinModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

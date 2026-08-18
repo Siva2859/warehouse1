@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders & Stock Allocation — WarehouseIQ</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-badge">IQ</div>
+        <div class="brand-text">
+          <h1>WarehouseIQ <span class="badge-pro">PRO</span></h1>
+          <p>From data to smarter decisions.</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          Dashboard
+        </a>
+        <a href="orders.html" class="nav-item active">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          Orders
+          <span class="nav-badge" id="sidebar-orders-badge">-</span>
+        </a>
+        <a href="inventory.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Inventory
+          <span class="nav-badge warning" id="sidebar-stock-badge">-</span>
+        </a>
+
+        <div class="nav-section-title">Fulfillment & Operations</div>
+        <a href="operations.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Operations Board
+        </a>
+        <a href="exceptions.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          Exceptions
+          <span class="nav-badge danger" id="sidebar-exceptions-badge">-</span>
+        </a>
+        <a href="analytics.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status-pill">
+          <span class="pulse-dot"></span>
+          <span>Decision Engine <strong>Active</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="page-header-title">
+          <h2>Order Fulfillment & Smart Allocation Queue</h2>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="badge-demo-env" style="display:none;">DEMO ENVIRONMENT</span>
+          <button class="btn btn-primary btn-sm" onclick="openCreateOrderModal()">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            + New Order
+          </button>
+
+          <button id="btn-reset-demo" class="btn btn-secondary btn-sm" title="Clear all demo data and return to clean empty workspace">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Reset Workspace
+          </button>
+        </div>
+      </header>
+
+      <!-- Content View -->
+      <main class="content-view">
+        
+        <!-- Orders Table Container -->
+        <div class="table-container">
+          
+          <div class="table-toolbar">
+            <div class="search-box">
+              <span class="search-icon">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              </span>
+              <input type="text" id="order-search" placeholder="Search order #, customer..." oninput="handleOrderFilter()">
+            </div>
+
+            <div class="filter-group">
+              <select id="filter-priority" class="filter-select" onchange="handleOrderFilter()">
+                <option value="ALL">All Priorities</option>
+                <option value="URGENT">⚡ Urgent</option>
+                <option value="HIGH">▲ High</option>
+                <option value="NORMAL">● Normal</option>
+                <option value="LOW">▼ Low</option>
+              </select>
+
+              <select id="filter-status" class="filter-select" onchange="handleOrderFilter()">
+                <option value="ALL">All Statuses</option>
+                <option value="CREATED">Created (Unallocated)</option>
+                <option value="ALLOCATED">Allocated</option>
+                <option value="PICKING">Picking</option>
+                <option value="PACKING">Packing</option>
+                <option value="QUALITY_CHECK">Quality Check</option>
+                <option value="READY_FOR_DISPATCH">Ready for Dispatch</option>
+                <option value="DISPATCHED">Dispatched</option>
+                <option value="AT_RISK">At Risk</option>
+                <option value="ON_HOLD">On Hold</option>
+              </select>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order # & Customer</th>
+                <th>Priority & Score</th>
+                <th>Due Date</th>
+                <th>Total Value</th>
+                <th>Allocation Progress</th>
+                <th>Status</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr>
+                <td colspan="7" style="text-align:center;padding:30px;color:var(--text-muted);">Loading orders...</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Order Details & Decision Modal (Comprehensive 8-Part View) -->
+  <div class="modal-overlay" id="order-detail-modal">
+    <div class="modal-dialog" style="max-width:840px;">
+      <div class="modal-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <h3 id="modal-order-title" style="font-size:18px;font-weight:800;">Order Details</h3>
+            <span id="modal-status-badge"></span>
+            <span id="modal-priority-badge"></span>
+          </div>
+          <p id="modal-order-sub" style="font-size:12px;color:var(--text-muted);margin-top:2px;">Customer & lifecycle overview</p>
+        </div>
+        <button class="modal-close-btn" onclick="closeOrderDetailModal()">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body" style="gap:16px;">
+        
+        <!-- 1. Lifecycle Steps -->
+        <div class="order-steps" id="modal-lifecycle-steps">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- 2. Next Best Action (Hero Card with Action Button) -->
+        <div class="nba-card" id="modal-nba-container">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- 3. Decision Intelligence & Dynamic Priority Breakdown -->
+        <div class="decision-intel-card" id="modal-intel-container">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- 4. Decision Impact (Before vs After) -->
+        <div id="modal-impact-container">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- 5. Picking Route Optimization (if allocated or picking) -->
+        <div id="modal-picking-route-container">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- 6. Line Items & Stock Allocation -->
+        <div>
+          <h4 style="font-size:13px;font-weight:700;color:#ffffff;margin-bottom:8px;">Inventory Allocation & Item Breakdown</h4>
+          <table class="data-table" style="font-size:12.5px;">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product</th>
+                <th>Bin</th>
+                <th>Req Qty</th>
+                <th>Allocated</th>
+                <th>Avail Stock</th>
+              </tr>
+            </thead>
+            <tbody id="modal-items-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 7. Active / Historical Order Exceptions (if any) -->
+        <div id="modal-exceptions-container" style="display:none;">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- 8. Activity Timeline & Audit Trail for this Order -->
+        <div>
+          <h4 style="font-size:13px;font-weight:700;color:#ffffff;margin-bottom:10px;">Order Activity Timeline</h4>
+          <div class="timeline-v2" id="modal-timeline-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer" id="modal-order-footer">
+        <button class="btn btn-secondary btn-sm" onclick="closeOrderDetailModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Multi-Item Order Modal -->
+  <div class="modal-overlay" id="create-order-modal">
+    <div class="modal-dialog" style="max-width:620px;">
+      <div class="modal-header">
+        <h3>Create New Outbound Order</h3>
+        <button class="modal-close-btn" onclick="closeCreateOrderModal()">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="create-order-form" onsubmit="submitCreateOrder(event)">
+        <div class="modal-body">
+          
+          <!-- Alert if inventory is empty -->
+          <div id="empty-inventory-alert" style="display:none;background:rgba(245,158,11,0.12);border:1px dashed rgba(245,158,11,0.4);border-radius:8px;padding:14px;text-align:center;color:#fde68a;font-size:13px;margin-bottom:14px;">
+            <div style="font-weight:700;margin-bottom:4px;">⚠️ No inventory items available</div>
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">You must add at least one SKU in the warehouse inventory before creating orders.</p>
+            <a href="inventory.html" class="btn btn-warning btn-sm">+ Add Inventory SKU</a>
+          </div>
+
+          <div class="form-group">
+            <label>Customer / Enterprise Name <span style="color:#ef4444;">*</span></label>
+            <input type="text" id="new-cust-name" class="form-control" placeholder="e.g. Apex Logistics Corp" required>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label>Order Priority <span style="color:#ef4444;">*</span></label>
+              <select id="new-order-priority" class="form-control">
+                <option value="URGENT">⚡ URGENT</option>
+                <option value="HIGH">▲ HIGH</option>
+                <option value="NORMAL" selected>● NORMAL</option>
+                <option value="LOW">▼ LOW</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Delivery Due Date <span style="color:#ef4444;">*</span></label>
+              <select id="new-order-due-hours" class="form-control">
+                <option value="2">2 Hours (Rush)</option>
+                <option value="6" selected>6 Hours (Today)</option>
+                <option value="24">24 Hours (Tomorrow)</option>
+                <option value="48">48 Hours (Standard)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Multi-Product Rows Container -->
+          <div class="form-group">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <label style="margin:0;">Order Products & Quantities <span style="color:#ef4444;">*</span></label>
+              <button type="button" class="btn btn-secondary btn-xs" onclick="addOrderItemRow()">+ Add Another Item</button>
+            </div>
+
+            <div id="multi-items-container" class="multi-item-container">
+              <!-- Item rows injected dynamically -->
+            </div>
+
+            <!-- Live Calculation Summary -->
+            <div class="order-summary-box">
+              <div class="order-summary-item">
+                <span class="order-summary-label">Total Items</span>
+                <span class="order-summary-val" id="summary-total-qty">0 units (0 SKUs)</span>
+              </div>
+              <div class="order-summary-item" style="text-align:right;">
+                <span class="order-summary-label">Estimated Order Value</span>
+                <span class="order-summary-val" id="summary-total-price" style="color:#34d399;">$0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Notes / Delivery Instructions</label>
+            <input type="text" id="new-order-notes" class="form-control" placeholder="Optional packaging or freight handling remarks">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeCreateOrderModal()">Cancel</button>
+          <button type="submit" id="btn-create-order-submit" class="btn btn-primary btn-sm">Create & Evaluate Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Evaluation & Explainable Decision Popup Modal -->
+  <div class="modal-overlay" id="order-eval-result-modal">
+    <div class="modal-dialog" style="max-width:620px;">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="font-size:20px;">⚡</div>
+          <div>
+            <h3 id="eval-modal-title" style="font-size:17px;font-weight:800;">Order Evaluated Successfully</h3>
+            <p id="eval-modal-subtitle" style="font-size:12px;color:var(--text-muted);">Explainable Decision Intelligence Engine</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" onclick="closeOrderEvalResultModal()">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body" style="gap:14px;" id="eval-modal-body">
+        <!-- Dynamically rendered explainable evaluation -->
+      </div>
+
+      <div class="modal-footer" id="eval-modal-footer">
+        <button class="btn btn-secondary btn-sm" onclick="closeOrderEvalResultModal()">Close</button>
+        <button class="btn btn-primary btn-sm" id="btn-eval-view-details">Inspect Full Order Details ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

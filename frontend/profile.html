@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile & Settings — WarehouseIQ</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 10px;
+    }
+    @media (max-width: 900px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .settings-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .settings-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+    }
+    .settings-card-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+    .settings-card-header p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0 0;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+    .checkbox-row:hover {
+      border-color: var(--border-medium);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .checkbox-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .checkbox-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .checkbox-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-badge">IQ</div>
+        <div class="brand-text">
+          <h1>WarehouseIQ <span class="badge-pro">PRO</span></h1>
+          <p>Explainable Decision Intelligence</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          Command Center
+        </a>
+        <a href="orders.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          Orders & Allocation
+        </a>
+        <a href="inventory.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Inventory & Zones
+        </a>
+
+        <div class="nav-section-title">Fulfillment & Operations</div>
+        <a href="operations.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Operations Board
+        </a>
+        <a href="exceptions.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          Exceptions
+        </a>
+        <a href="analytics.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status-pill">
+          <span class="pulse-dot"></span>
+          <span>Decision Engine <strong>Active</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="command-header-wrap">
+          <h2>User Profile & Workspace Settings</h2>
+          <p>Manage personal details, security credentials, and alert preferences.</p>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="badge-demo-env" style="display:none;">DEMO ENVIRONMENT</span>
+          <div class="live-time-badge">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="live-clock">--:--:-- UTC</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content View -->
+      <main class="content-view">
+        
+        <div class="settings-grid">
+          
+          <!-- Card 1: Personal Information -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div style="background:rgba(59,130,246,0.15);color:#60a5fa;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+              </div>
+              <div>
+                <h3>Personal Information</h3>
+                <p>Warehouse operator identity & credentials</p>
+              </div>
+            </div>
+
+            <form id="personal-info-form" onsubmit="savePersonalInfo(event)">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+                <div class="form-group">
+                  <label>First Name</label>
+                  <input type="text" id="prof-firstname" class="form-control" placeholder="First Name" required>
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label>
+                  <input type="text" id="prof-lastname" class="form-control" placeholder="Last Name" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:14px;">
+                <label>Username (Read-Only)</label>
+                <input type="text" id="prof-username" class="form-control" disabled style="opacity:0.6;cursor:not-allowed;">
+              </div>
+
+              <div class="form-group" style="margin-bottom:14px;">
+                <label>Email Address</label>
+                <input type="email" id="prof-email" class="form-control" placeholder="email@warehouseiq.internal" required>
+              </div>
+
+              <div class="form-group" style="margin-bottom:20px;">
+                <label>Assigned Warehouse Role (Read-Only)</label>
+                <input type="text" id="prof-role" class="form-control" disabled style="opacity:0.6;cursor:not-allowed;font-weight:700;">
+              </div>
+
+              <button type="submit" id="btn-save-personal" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">
+                Save Personal Changes
+              </button>
+            </form>
+          </div>
+
+          <!-- Card 2: Security & Password -->
+          <div class="settings-card" id="security">
+            <div class="settings-card-header">
+              <div style="background:rgba(245,158,11,0.15);color:#fbbf24;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              </div>
+              <div>
+                <h3>Security & Password</h3>
+                <p>Update your workspace access password</p>
+              </div>
+            </div>
+
+            <form id="password-form" onsubmit="changePassword(event)">
+              <div class="form-group" style="margin-bottom:14px;">
+                <label>Current Password</label>
+                <input type="password" id="sec-curr-password" class="form-control" placeholder="••••••••" required>
+              </div>
+
+              <div class="form-group" style="margin-bottom:14px;">
+                <label>New Password (min 6 characters)</label>
+                <input type="password" id="sec-new-password" class="form-control" placeholder="••••••••" required minlength="6">
+              </div>
+
+              <div class="form-group" style="margin-bottom:20px;">
+                <label>Confirm New Password</label>
+                <input type="password" id="sec-confirm-password" class="form-control" placeholder="••••••••" required minlength="6">
+              </div>
+
+              <button type="submit" id="btn-change-password" class="btn btn-warning btn-sm" style="width:100%;justify-content:center;">
+                Change Password
+              </button>
+            </form>
+          </div>
+
+          <!-- Card 3: Notification Preferences (Spans full width or bottom) -->
+          <div class="settings-card" style="grid-column: 1 / -1;">
+            <div class="settings-card-header">
+              <div style="background:rgba(16,185,129,0.15);color:#34d399;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              </div>
+              <div>
+                <h3>Notification Preferences</h3>
+                <p>Configure automated intelligence and alert triggers</p>
+              </div>
+            </div>
+
+            <form id="notification-form" onsubmit="saveNotifications(event)" style="display:flex;flex-direction:column;gap:12px;">
+              
+              <label class="checkbox-row">
+                <input type="checkbox" id="notif-stockout" checked>
+                <div class="checkbox-details">
+                  <span class="checkbox-title">Critical stockout alerts</span>
+                  <span class="checkbox-sub">Instant alerts when available SKU inventory hits 0 units or drops below minimum safety threshold.</span>
+                </div>
+              </label>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="notif-at-risk" checked>
+                <div class="checkbox-details">
+                  <span class="checkbox-title">Orders at risk</span>
+                  <span class="checkbox-sub">Notifications when high-priority orders face fulfillment delays, shortage, or SLA breach risk.</span>
+                </div>
+              </label>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="notif-exceptions" checked>
+                <div class="checkbox-details">
+                  <span class="checkbox-title">Exception alerts</span>
+                  <span class="checkbox-sub">Immediate triggers when damaged items, missing stock, or inspection failures are raised on the warehouse floor.</span>
+                </div>
+              </label>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="notif-summary">
+                <div class="checkbox-details">
+                  <span class="checkbox-title">Daily analytics summary</span>
+                  <span class="checkbox-sub">Daily briefing on warehouse fulfillment rate, average cycle time, and bottleneck resolution velocity.</span>
+                </div>
+              </label>
+
+              <div style="margin-top:8px;">
+                <button type="submit" id="btn-save-notifs" class="btn btn-primary btn-sm">
+                  Save Notification Preferences
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    async function loadUserProfile() {
+      try {
+        const user = await API.get("/api/auth/me");
+        API.setUser(user);
+
+        document.getElementById("prof-firstname").value = user.first_name || "";
+        document.getElementById("prof-lastname").value = user.last_name || "";
+        document.getElementById("prof-username").value = user.username || "";
+        document.getElementById("prof-email").value = user.email || "";
+        document.getElementById("prof-role").value = (user.role || "OPERATOR").toUpperCase();
+
+        document.getElementById("notif-stockout").checked = user.notification_critical_stockout !== false;
+        document.getElementById("notif-at-risk").checked = user.notification_orders_at_risk !== false;
+        document.getElementById("notif-exceptions").checked = user.notification_exception_alerts !== false;
+        document.getElementById("notif-summary").checked = user.notification_daily_summary === true;
+      } catch (error) {
+        showToast("Failed to load profile details: " + error.message, "error");
+      }
+    }
+
+    async function savePersonalInfo(e) {
+      e.preventDefault();
+      try {
+        const btn = document.getElementById("btn-save-personal");
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+
+        const payload = {
+          first_name: document.getElementById("prof-firstname").value.trim(),
+          last_name: document.getElementById("prof-lastname").value.trim(),
+          email: document.getElementById("prof-email").value.trim()
+        };
+
+        const updated = await API.put("/api/auth/profile", payload);
+        API.setUser(updated);
+        showToast("Personal details updated successfully!", "success");
+        setupUserProfileHeader();
+
+        btn.disabled = false;
+        btn.textContent = "Save Personal Changes";
+      } catch (error) {
+        showToast(error.message || "Failed to update profile", "error");
+        document.getElementById("btn-save-personal").disabled = false;
+        document.getElementById("btn-save-personal").textContent = "Save Personal Changes";
+      }
+    }
+
+    async function changePassword(e) {
+      e.preventDefault();
+      const curr = document.getElementById("sec-curr-password").value;
+      const newP = document.getElementById("sec-new-password").value;
+      const conf = document.getElementById("sec-confirm-password").value;
+
+      if (newP !== conf) {
+        showToast("New passwords do not match. Please verify confirmation.", "error");
+        return;
+      }
+
+      try {
+        const btn = document.getElementById("btn-change-password");
+        btn.disabled = true;
+        btn.textContent = "Updating...";
+
+        await API.post("/api/auth/change-password", {
+          current_password: curr,
+          new_password: newP
+        });
+
+        showToast("Password changed successfully!", "success");
+        document.getElementById("password-form").reset();
+
+        btn.disabled = false;
+        btn.textContent = "Change Password";
+      } catch (error) {
+        showToast(error.message || "Failed to change password", "error");
+        document.getElementById("btn-change-password").disabled = false;
+        document.getElementById("btn-change-password").textContent = "Change Password";
+      }
+    }
+
+    async function saveNotifications(e) {
+      e.preventDefault();
+      try {
+        const btn = document.getElementById("btn-save-notifs");
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+
+        const payload = {
+          notification_critical_stockout: document.getElementById("notif-stockout").checked,
+          notification_orders_at_risk: document.getElementById("notif-at-risk").checked,
+          notification_exception_alerts: document.getElementById("notif-exceptions").checked,
+          notification_daily_summary: document.getElementById("notif-summary").checked
+        };
+
+        const updated = await API.put("/api/auth/profile", payload);
+        API.setUser(updated);
+        showToast("Notification preferences saved!", "success");
+
+        btn.disabled = false;
+        btn.textContent = "Save Notification Preferences";
+      } catch (error) {
+        showToast(error.message || "Failed to save notification settings", "error");
+        document.getElementById("btn-save-notifs").disabled = false;
+        document.getElementById("btn-save-notifs").textContent = "Save Notification Preferences";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadUserProfile();
+    });
+  </script>
+</body>
+</html>

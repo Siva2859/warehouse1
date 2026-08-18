@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exception Handling & Resolution — WarehouseIQ</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-badge">IQ</div>
+        <div class="brand-text">
+          <h1>WarehouseIQ <span class="badge-pro">PRO</span></h1>
+          <p>From data to smarter decisions.</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          Dashboard
+        </a>
+        <a href="orders.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          Orders
+        </a>
+        <a href="inventory.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Inventory
+        </a>
+
+        <div class="nav-section-title">Fulfillment & Operations</div>
+        <a href="operations.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Operations Board
+        </a>
+        <a href="exceptions.html" class="nav-item active">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          Exceptions
+          <span class="nav-badge danger" id="sidebar-exceptions-badge">-</span>
+        </a>
+        <a href="analytics.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status-pill">
+          <span class="pulse-dot"></span>
+          <span>Decision Engine <strong>Active</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="page-header-title">
+          <h2>Operational Exceptions & Resolution Advisor</h2>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="badge-demo-env" style="display:none;">DEMO ENVIRONMENT</span>
+          <button class="btn btn-primary btn-sm" onclick="openReportExceptionModal()">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Report Issue
+          </button>
+
+          <button id="btn-reset-demo" class="btn btn-secondary btn-sm" title="Reset warehouse state">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Reset Workspace
+          </button>
+        </div>
+      </header>
+
+      <!-- Content View -->
+      <main class="content-view">
+
+        <!-- Top Overview -->
+        <div class="panel-card" style="background:linear-gradient(135deg, rgba(239,68,68,0.12) 0%, rgba(19,27,46,0.9) 100%);border-color:rgba(239,68,68,0.3);">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="kpi-icon danger" style="width:40px;height:40px;">
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              </div>
+              <div>
+                <h3 style="font-size:16px;color:#ffffff;font-weight:700;">Exception Triage Workflow: Issue ➔ Intelligent Decision ➔ Resolution</h3>
+                <p style="font-size:12.5px;color:var(--text-secondary);">Automated system scans buffer bins, alternative warehouse stock, and logs resolution audit trails.</p>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <select id="filter-exc-status" class="filter-select" onchange="loadExceptions()">
+                <option value="OPEN">🔴 Open Issues</option>
+                <option value="RESOLVED">🟢 Resolved Issues</option>
+                <option value="ALL">All Exceptions</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exceptions Feed / Cards Grid -->
+        <div id="exceptions-container" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(420px, 1fr));gap:18px;">
+          <div style="color:var(--text-muted);font-size:13px;padding:30px;">Loading exception queue...</div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Resolve Exception Modal -->
+  <div class="modal-overlay" id="resolve-modal">
+    <div class="modal-dialog" style="max-width:550px;">
+      <div class="modal-header">
+        <h3 id="resolve-modal-title">Resolve Warehouse Exception</h3>
+        <button class="modal-close-btn" onclick="closeResolveModal()">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="resolve-form" onsubmit="submitResolveException(event)">
+        <div class="modal-body">
+          <input type="hidden" id="resolve-exc-id">
+          
+          <div style="background:var(--bg-surface-elevated);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Recommended Action Plan</div>
+            <div id="resolve-rec-action" style="font-size:13px;color:#ffffff;font-weight:600;">-</div>
+          </div>
+
+          <div class="form-group">
+            <label>Resolution Action Type</label>
+            <select id="resolve-type-select" class="form-control">
+              <option value="APPLY_RECOMMENDED">Apply Recommended Buffer Replacement</option>
+              <option value="MANUAL_OVERRIDE">Manual Override & Floor Inspection</option>
+              <option value="CANCEL_ITEM">Remove Shortage Item from Order</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Resolution Remarks & Verification Notes</label>
+            <textarea id="resolve-notes" class="form-control" rows="3" placeholder="Enter details of action taken..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeResolveModal()">Cancel</button>
+          <button type="submit" class="btn btn-success btn-sm">Confirm & Resolve ➔</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Report Exception Modal -->
+  <div class="modal-overlay" id="report-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Report Operational Exception</h3>
+        <button class="modal-close-btn" onclick="closeReportModal()">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="report-form" onsubmit="submitReportException(event)">
+        <div class="modal-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label>Exception Type</label>
+              <select id="report-type" class="form-control">
+                <option value="DAMAGED_ITEM">Damaged Item</option>
+                <option value="MISSING_ITEM">Missing Item</option>
+                <option value="SHORTAGE">Inventory Shortage</option>
+                <option value="LOCATION_MISMATCH">Location Mismatch</option>
+                <option value="QUALITY_FAILURE">Quality Inspection Failure</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Severity Level</label>
+              <select id="report-severity" class="form-control">
+                <option value="CRITICAL">🔴 Critical</option>
+                <option value="HIGH" selected>🟠 High</option>
+                <option value="MEDIUM">🟡 Medium</option>
+                <option value="LOW">🔵 Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label>Related Order (Optional)</label>
+              <select id="report-order-select" class="form-control">
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Affected Product SKU</label>
+              <select id="report-sku-select" class="form-control">
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Incident Description</label>
+            <textarea id="report-desc" class="form-control" rows="3" placeholder="Describe the physical condition or discrepancy found..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeReportModal()">Cancel</button>
+          <button type="submit" class="btn btn-danger btn-sm">Report Exception ➔</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/exceptions.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory & Stock Control — WarehouseIQ</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-badge">IQ</div>
+        <div class="brand-text">
+          <h1>WarehouseIQ <span class="badge-pro">PRO</span></h1>
+          <p>From data to smarter decisions.</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          Dashboard
+        </a>
+        <a href="orders.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          Orders
+          <span class="nav-badge" id="sidebar-orders-badge">-</span>
+        </a>
+        <a href="inventory.html" class="nav-item active">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Inventory
+          <span class="nav-badge warning" id="sidebar-stock-badge">-</span>
+        </a>
+
+        <div class="nav-section-title">Fulfillment & Operations</div>
+        <a href="operations.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Operations Board
+        </a>
+        <a href="exceptions.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          Exceptions
+          <span class="nav-badge danger" id="sidebar-exceptions-badge">-</span>
+        </a>
+        <a href="analytics.html" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status-pill">
+          <span class="pulse-dot"></span>
+          <span>Decision Engine <strong>Active</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="page-header-title">
+          <h2>Warehouse Inventory & Stock Monitoring</h2>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="badge-demo-env" style="display:none;">DEMO ENVIRONMENT</span>
+          <button class="btn btn-primary btn-sm" onclick="openAddSkuModal()">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Add SKU
+          </button>
+
+          <button id="btn-reset-demo" class="btn btn-secondary btn-sm" title="Reset warehouse state">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Reset Workspace
+          </button>
+        </div>
+      </header>
+
+      <!-- Content View -->
+      <main class="content-view">
+
+        <!-- Navigation Tabs: Stock Catalog vs Transactions -->
+        <div class="tab-nav-bar">
+          <button class="tab-nav-btn active" id="tab-catalog-btn" onclick="switchInventoryTab('catalog')">
+            📦 Stock Catalog
+          </button>
+          <button class="tab-nav-btn" id="tab-transactions-btn" onclick="switchInventoryTab('transactions')">
+            📋 Inventory Transaction History (Audit Trail)
+          </button>
+        </div>
+
+        <!-- TAB 1: Stock Catalog View -->
+        <div id="tab-catalog-view">
+          <!-- Reorder Alert Bar -->
+          <div id="reorder-alerts-bar" style="display:none;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#fbbf24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              <div>
+                <h4 style="font-size:14px;color:#ffffff;font-weight:700;" id="reorder-alert-title">Stock Replenishment Required</h4>
+                <p style="font-size:12px;color:#fde68a;" id="reorder-alert-sub">-</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inventory Table Container -->
+          <div class="table-container">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <span class="search-icon">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </span>
+                <input type="text" id="inventory-search" placeholder="Search SKU, product, location..." oninput="handleInventoryFilter()">
+              </div>
+
+              <div class="filter-group">
+                <select id="filter-category" class="filter-select" onchange="handleInventoryFilter()">
+                  <option value="ALL">All Categories</option>
+                </select>
+
+                <select id="filter-status" class="filter-select" onchange="handleInventoryFilter()">
+                  <option value="ALL">All Stock Statuses</option>
+                  <option value="HEALTHY">✓ Healthy</option>
+                  <option value="LOW_STOCK">⚠ Low Stock</option>
+                  <option value="OUT_OF_STOCK">✖ Out of Stock</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Exactly 10 matching table columns -->
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>SKU & Product Name</th>
+                  <th>Category</th>
+                  <th>Bin Location</th>
+                  <th>Total Stock</th>
+                  <th>Reserved</th>
+                  <th>Available</th>
+                  <th>Unit Price</th>
+                  <th>Status</th>
+                  <th>Decision Engine Recommendation</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table-body">
+                <tr>
+                  <td colspan="10" style="text-align:center;padding:30px;color:var(--text-muted);">Loading inventory catalog...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: Inventory Transactions View -->
+        <div id="tab-transactions-view" style="display:none;">
+          <div class="table-container">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <span class="search-icon">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </span>
+                <input type="text" id="tx-search" placeholder="Filter transactions by SKU..." oninput="loadInventoryTransactions()">
+              </div>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>SKU</th>
+                  <th>Event</th>
+                  <th>Quantity Change</th>
+                  <th>Before</th>
+                  <th>After</th>
+                  <th>Order</th>
+                  <th>Operator</th>
+                  <th>Reason / Description</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-table-body">
+                <tr>
+                  <td colspan="9" style="text-align:center;padding:30px;color:var(--text-muted);">Loading inventory transaction logs...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Replenish Modal -->
+  <div class="modal-overlay" id="replenish-modal">
+    <div class="modal-dialog" style="max-width:450px;">
+      <div class="modal-header">
+        <h3 id="replenish-modal-title">Replenish Inventory</h3>
+        <button class="modal-close-btn" onclick="closeReplenishModal()">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="replenish-form" onsubmit="submitReplenish(event)">
+        <div class="modal-body">
+          <input type="hidden" id="replenish-inv-id">
+          
+          <div style="background:var(--bg-surface-elevated);border-radius:8px;padding:12px;font-size:13px;display:flex;flex-direction:column;gap:4px;">
+            <div style="color:var(--text-muted);">Selected Item:</div>
+            <div id="replenish-item-name" style="font-weight:700;color:#ffffff;">-</div>
+            <div id="replenish-item-meta" style="font-size:12px;color:#93c5fd;">Current: 0 | Reserved: 0</div>
+          </div>
+
+          <div class="form-group">
+            <label>Units to Add to Stock</label>
+            <input type="number" id="replenish-qty" class="form-control" value="25" min="1" max="1000" required>
+          </div>
+
+          <div class="form-group">
+            <label>Replenishment Note (Optional)</label>
+            <input type="text" id="replenish-note" class="form-control" placeholder="e.g. Supplier PO #4091 Received">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeReplenishModal()">Cancel</button>
+          <button type="submit" class="btn btn-success btn-sm">+ Complete Restock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add SKU Modal -->
+  <div class="modal-overlay" id="add-sku-modal">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div class="modal-header">
+        <h3>Register New Inventory SKU</h3>
+        <button class="modal-close-btn" onclick="closeAddSkuModal()">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="add-sku-form" onsubmit="submitAddSku(event)">
+        <div class="modal-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label>SKU Code <span style="color:#ef4444;">*</span></label>
+              <input type="text" id="new-sku-code" class="form-control" placeholder="e.g. SKU-DK03" required>
+            </div>
+            <div class="form-group">
+              <label>Bin Location <span style="color:#ef4444;">*</span></label>
+              <input type="text" id="new-sku-location" class="form-control" placeholder="e.g. B-02" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Product Name <span style="color:#ef4444;">*</span></label>
+            <input type="text" id="new-sku-name" class="form-control" placeholder="e.g. 10-in-1 Laptop Docking Station" required>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label>Category <span style="color:#ef4444;">*</span></label>
+              <input type="text" id="new-sku-category" class="form-control" placeholder="e.g. Accessories" required>
+            </div>
+            <div class="form-group">
+              <label>Unit Price ($) <span style="color:#ef4444;">*</span></label>
+              <input type="number" step="0.01" id="new-sku-price" class="form-control" placeholder="89.99" required min="0">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div class="form-group">
+              <label>Initial Stock</label>
+              <input type="number" id="new-sku-stock" class="form-control" value="20" min="0">
+            </div>
+            <div class="form-group">
+              <label>Reorder Level</label>
+              <input type="number" id="new-sku-reorder-level" class="form-control" value="10" min="1">
+            </div>
+            <div class="form-group">
+              <label>Reorder Qty</label>
+              <input type="number" id="new-sku-reorder-qty" class="form-control" value="25" min="1">
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeAddSkuModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save & Register SKU</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>
