@@ -117,7 +117,7 @@ const API = {
         headers: API.getHeaders(),
         body: JSON.stringify(data),
       });
-      if (res.status === 401) {
+      if (res.status === 401 && !endpoint.includes("/auth/login")) {
         API.handleUnauthorized();
         throw new Error("Authentication required. Please sign in.");
       }
