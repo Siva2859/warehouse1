@@ -19,19 +19,6 @@ from .routers import (
     simulation,
     copilot
 )
-
-# Initialize database schema on module load (safe / guarded)
-try:
-    Base.metadata.create_all(bind=engine)
-except Exception as e:
-    print(f"[WarehouseIQ] Note on initial schema sync: {e}")
-
-# Seed default admin user on startup if not present
-try:
-    seed_default_admin()
-except Exception as e:
-    print(f"[WarehouseIQ] Note on admin seed: {e}")
-
 app = FastAPI(
     title="WarehouseIQ — Smart Warehouse Operations & Order Fulfillment System",
     description="Intelligent operations dashboard with deterministic decision engine for smart stock allocation, picking optimization, and bottleneck resolution.",
