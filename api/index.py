@@ -1,9 +1,12 @@
-import os
-import sys
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse, RedirectResponse
 
-# Ensure project root is in sys.path so 'backend' package imports work cleanly
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
+app = FastAPI(title="WarehouseIQ Standalone Demo")
 
-from backend.main import app
+@app.get("/health")
+def health():
+    return {"status": "HEALTHY", "mode": "DEMO"}
+
+@app.get("/")
+def root():
+    return RedirectResponse(url="/dashboard.html")
