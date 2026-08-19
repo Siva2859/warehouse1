@@ -3,22 +3,38 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse, FileResponse
-from .database import engine, Base
-from .auth import seed_default_admin
 
-# Routers
-from .routers import (
-    auth,
-    dashboard,
-    inventory,
-    orders,
-    operations,
-    exceptions,
-    analytics,
-    system,
-    simulation,
-    copilot
-)
+try:
+    from .database import engine, Base, SessionLocal
+    from .auth import seed_default_admin
+    from .routers import (
+        auth,
+        dashboard,
+        inventory,
+        orders,
+        operations,
+        exceptions,
+        analytics,
+        system,
+        simulation,
+        copilot
+    )
+except (ImportError, ValueError):
+    from backend.database import engine, Base, SessionLocal
+    from backend.auth import seed_default_admin
+    from backend.routers import (
+        auth,
+        dashboard,
+        inventory,
+        orders,
+        operations,
+        exceptions,
+        analytics,
+        system,
+        simulation,
+        copilot
+    )
+
 app = FastAPI(
     title="WarehouseIQ — Smart Warehouse Operations & Order Fulfillment System",
     description="Intelligent operations dashboard with deterministic decision engine for smart stock allocation, picking optimization, and bottleneck resolution.",
@@ -31,6 +47,28 @@ def on_startup():
     try:
         Base.metadata.create_all(bind=engine)
         seed_default_admin()
+
+        # If running on Vercel and DB is freshly initialized with 0 orders, auto-seed demo data
+        if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"):
+            try:
+                try:
+                    from .models import Order
+                    from .seed_data import seed_database
+                except (ImportError, ValueError):
+                    from backend.models import Order
+                    from backend.seed_data import seed_database
+
+                db = SessionLocal()
+                try:
+                    if db.query(Order).count() == 0:
+                        seed_database(db)
+                except Exception as e:
+                    print(f"[WarehouseIQ] Vercel auto-seed note: {e}")
+                finally:
+                    db.close()
+            except Exception as e:
+                print(f"[WarehouseIQ] Vercel startup seed note: {e}")
+
     except Exception as e:
         print(f"[WarehouseIQ] Startup initialization note: {e}")
 

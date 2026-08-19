@@ -1,4 +1,5 @@
 import os
+import shutil
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
@@ -9,7 +10,7 @@ DATABASE_URL = (
     or os.environ.get("DATABASE_PUBLIC_URL")
 )
 
-# Railway PostgreSQL URL normalization
+# Railway / PostgreSQL URL normalization
 if DATABASE_URL:
     if DATABASE_URL.startswith("postgres://"):
         DATABASE_URL = DATABASE_URL.replace(
@@ -18,10 +19,28 @@ if DATABASE_URL:
             1
         )
 else:
-    db_path = os.environ.get(
-        "DATABASE_PATH",
-        os.path.join(BASE_DIR, "warehouse.db")
+    # Check if running in a Serverless environment with read-only root filesystem (e.g. Vercel, AWS Lambda)
+    is_serverless = bool(
+        os.environ.get("VERCEL")
+        or os.environ.get("VERCEL_ENV")
+        or os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
     )
+
+    if is_serverless and not os.environ.get("DATABASE_PATH"):
+        tmp_db_path = "/tmp/warehouse.db"
+        bundled_db = os.path.join(BASE_DIR, "warehouse.db")
+        if not os.path.exists(tmp_db_path) and os.path.exists(bundled_db):
+            try:
+                shutil.copyfile(bundled_db, tmp_db_path)
+            except Exception as e:
+                print(f"[WarehouseIQ] Note copying bundled db to /tmp: {e}")
+        db_path = tmp_db_path
+    else:
+        db_path = os.environ.get(
+            "DATABASE_PATH",
+            os.path.join(BASE_DIR, "warehouse.db")
+        )
+
     DATABASE_URL = f"sqlite:///{db_path}"
 
 # Database engine
