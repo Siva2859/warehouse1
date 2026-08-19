@@ -15,6 +15,3 @@ dependencies = [
     "python-jose[cryptography]>=3.3.0",
     "httpx>=0.26.0"
 ]
-
-[tool.vercel]
-entrypoint = "api/index.py"
