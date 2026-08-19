@@ -86,8 +86,15 @@ def ensure_db_initialized():
             from backend.auth import seed_default_admin
         seed_default_admin()
 
-        # Check if database needs demonstration seed data (e.g. freshly created in /tmp on Vercel)
-        if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"):
+        # Check if database needs demonstration seed data (e.g. freshly created on Railway / Vercel / Cloud)
+        is_cloud_env = bool(
+            os.environ.get("RAILWAY_ENVIRONMENT")
+            or os.environ.get("RAILWAY_PROJECT_ID")
+            or os.environ.get("VERCEL")
+            or os.environ.get("VERCEL_ENV")
+            or os.environ.get("RENDER")
+        )
+        if is_cloud_env:
             db = SessionLocal()
             try:
                 try:
