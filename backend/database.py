@@ -54,14 +54,25 @@ if DATABASE_URL.startswith("sqlite"):
         connect_args={"check_same_thread": False}
     )
 else:
-    engine = create_engine(
-        DATABASE_URL,
-        pool_pre_ping=True,
-        pool_recycle=300,
-        pool_size=3,
-        max_overflow=2,
-        pool_timeout=10
-    )
+    try:
+        engine = create_engine(
+            DATABASE_URL,
+            pool_pre_ping=True,
+            pool_recycle=300,
+            pool_size=5,
+            max_overflow=5,
+            pool_timeout=10
+        )
+    except Exception as e:
+        print(f"[WarehouseIQ] Engine creation note: {e}")
+        temp_dir = tempfile.gettempdir()
+        db_path = os.path.join(temp_dir, "warehouse.db")
+        clean_db_path = db_path.replace("\\", "/")
+        DATABASE_URL = f"sqlite:///{clean_db_path}"
+        engine = create_engine(
+            DATABASE_URL,
+            connect_args={"check_same_thread": False}
+        )
 
 SessionLocal = sessionmaker(
     autocommit=False,
@@ -79,7 +90,14 @@ def ensure_db_initialized():
     if _db_initialized:
         return
     try:
+        # CRITICAL: Import models first so all SQLAlchemy tables register into Base.metadata before create_all
+        try:
+            from . import models
+        except (ImportError, ValueError):
+            from backend import models
+
         Base.metadata.create_all(bind=engine)
+
         try:
             from .auth import seed_default_admin
         except (ImportError, ValueError):
